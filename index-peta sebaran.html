@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Sebaran - Senyum PGK</title>
+
+  <!-- Font & Icon -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+    .fade-in {
+      animation: fadeIn 1s ease-in-out forwards;
+      opacity: 0;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .soft-shadow {
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-800 overflow-x-hidden">
+
+  <!-- Overlay Drawer -->
+  <div id="drawerOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 invisible opacity-0 transition-all duration-300"></div>
+
+  <!-- HEADER -->
+<header id="mainHeader" class="fixed w-full bg-transparent z-50 transition-all duration-300">
+  <div class="container mx-auto flex justify-between items-center px-8 py-4">
+    <div class="flex items-center space-x-3">
+      <img src="/image/logo senyum.png" alt="Logo Senyum" class="w-40">
+    </div>
+    <nav id="navMenu" class="flex flex-wrap justify-center gap-4 text-white font-semibold text-lg md:text-xl">
+      <a href="index-beranda.html" class="hover:text-sky-500 transition">Beranda</a>
+      <a href="index-informasi umum.html" class="hover:text-sky-500 transition">Informasi Umum</a>
+      <a href="index-Pelayanan umum.html" class="hover:text-sky-500 transition">Berita</a>
+      <a href="index-peta sebaran.html" class="text-sky-500 transition underline">Peta Sebaran</a>
+      <a href="index-hubungi kami.html" class="hover:text-sky-500 transition">Hubungi Kami</a>
+      <a href="index-FAQ.html" class="hover:text-sky-500 transition">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+const header = document.getElementById('mainHeader');
+const navMenu = document.getElementById('navMenu');
+
+// Nonaktifkan scroll restoration browser
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+function checkScroll() {
+  if(window.scrollY > 50){
+    // Saat scroll >50px → bg putih + teks gelap
+    header.classList.add('bg-white', 'shadow-md');
+    header.classList.remove('bg-transparent');
+    navMenu.classList.remove('text-white'); // hapus teks gray
+    navMenu.classList.add('text-gray-700');
+  } else {
+    // Saat di atas → bg transparan + teks gray
+    header.classList.remove('bg-white', 'shadow-md');
+    header.classList.add('bg-transparent');
+    navMenu.classList.remove('text-gray-700');
+    navMenu.classList.add('text-gray-700'); // teks gray
+  }
+}
+
+// Scroll ke atas saat load dan set warna teks awal
+window.addEventListener('load', () => {
+  window.scrollTo(0,0);
+  checkScroll(); // ← ini pastikan teks gray muncul saat load
+});
+
+// Jalankan saat scroll
+window.addEventListener('scroll', checkScroll);
+
+// Hover header → bg putih + teks gelap
+header.addEventListener('mouseenter', () => {
+  header.classList.add('bg-white', 'shadow-md');
+  header.classList.remove('bg-transparent');
+  navMenu.classList.remove('text-gray-400');
+  navMenu.classList.add('text-gray-700');
+});
+
+header.addEventListener('mouseleave', () => {
+  checkScroll(); // kembali sesuai posisi scroll
+});
+</script>
+
+  <!-- DRAWER FILTER -->
+  <div id="filterDrawer" class="fixed top-0 left-0 h-full w-[80%] max-w-[300px] bg-white z-50 transform -translate-x-full transition-transform duration-300 ease-in-out soft-shadow">
+    <div class="bg-sky-50 p-4 flex items-center border-b border-gray-200">
+      <button id="closeDrawerButton" class="text-gray-600 text-xl mr-4"><i class="fas fa-arrow-left"></i></button>
+      <h2 class="font-bold text-sky-600 text-lg">Filter Fasilitas</h2>
+    </div>
+    <div class="p-4 space-y-3 overflow-y-auto">
+      <button class="filter-btn w-full py-3 border rounded-lg hover:bg-sky-50 transition" data-filter="Keamanan">Fasilitas Keamanan</button>
+      <button class="filter-btn w-full py-3 border rounded-lg hover:bg-sky-50 transition" data-filter="Olahraga">Fasilitas Olahraga</button>
+      <button class="filter-btn w-full py-3 border rounded-lg hover:bg-sky-50 transition" data-filter="Sosial">Fasilitas Sosial</button>
+      <button class="filter-btn w-full py-3 border rounded-lg hover:bg-sky-50 transition" data-filter="Umum">Fasilitas Umum</button>
+      <button class="filter-btn w-full py-3 border rounded-lg hover:bg-sky-50 transition" data-filter="Kesehatan">Kesehatan</button>
+      <button class="filter-btn w-full py-3 border rounded-lg hover:bg-sky-50 transition" data-filter="Pemerintah">Pemerintah</button>
+      <button class="filter-btn w-full py-3 border rounded-lg hover:bg-sky-50 transition" data-filter="Pendidikan">Pendidikan</button>
+      <button class="filter-btn w-full py-3 border rounded-lg hover:bg-sky-50 transition" data-filter="Ibadah">Tempat Ibadah</button>
+      <button class="filter-btn w-full py-3 border rounded-lg hover:bg-sky-50 transition" data-filter="UMKM">UMKM</button>
+      <button class="filter-btn w-full py-3 border rounded-lg hover:bg-sky-50 transition" data-filter="Wisata">Wisata</button>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="pt-32 pb-20 bg-gradient-to-b from-sky-100 to-white text-center fade-in">
+    <div class="container mx-auto px-6">
+      <h1 class="text-4xl md:text-5xl font-bold text-stone-500 mb-4">
+        Peta <span class="text-sky-600">Sebaran</span>
+      </h1>
+      <p class="text-lg md:text-xl text-gray-500 mb-8">
+        Cari lokasi fasilitas umum di Pangkalpinang dengan mudah menggunakan peta interaktif berikut.
+      </p>
+    </div>
+  </section>
+      
+      <!-- GOOGLE MAPS EMBED -->
+      <div class="mx-auto w-11/12 max-w-3xl h-[600px] rounded-3xl overflow-hidden soft-shadow">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63793.5677805575!2d106.07932681977259!3d-2.115908428466488!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e22c86f1508987f%3A0x3039d80b220cfb0!2sPangkal%20Pinang%2C%20Kota%20Pangkal%20Pinang%2C%20Kepulauan%20Bangka%20Belitung!5e0!3m2!1sid!2sid!4v1760341238620!5m2!1sid!2sid" width="768" height="600" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-gradient-to-b from-white to-sky-200 text-gray-700 text-center py-10 mt-10 rounded-t-3xl">
+    <div class="max-w-3xl mx-auto px-6 space-y-5">
+      <img src="/image/logo senyum.png" alt="Logo Senyum" class="w-32 mx-auto">
+      <p class="text-lg font-medium">Semua Bisa Nyari Informasi Umum</p>
+
+      <div class="flex justify-center footer-icons space-x-5 mt-3">
+  <a href="https://www.facebook.com/profile.php?id=100068276525787" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384005.png" class="w-8" alt="Facebook">
+  </a>
+  <a href="https://www.instagram.com/diskominfo_pkp?utm_source=ig_web_button_share_sheet&igsh=OXo4bzI2eDBxMTM2" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384015.png" class="w-8" alt="Instagram">
+  </a>
+  <a href="https://x.com/diskominfo_pgk" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384017.png" class="w-8" alt="Twitter">
+  </a>
+</div>
+
+      <div class="mt-6 text-sm">
+        <p>Jalan Terminal Girimaya, Kelurahan Bukit Besar, Pangkalpinang</p>
+        <p>Telp: (0717) 423473</p>
+        <p class="mt-4 text-gray-500 text-xs">© 2025 Senyum PGK. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT DRAWER -->
+  <script>
+    const drawer = document.getElementById('filterDrawer');
+    const overlay = document.getElementById('drawerOverlay');
+    const openBtn = document.getElementById('openDrawerButton');
+    const closeBtn = document.getElementById('closeDrawerButton');
+
+    const openDrawer = () => {
+      drawer.classList.remove('-translate-x-full');
+      overlay.classList.remove('invisible', 'opacity-0');
+      overlay.classList.add('visible', 'opacity-100');
+    };
+
+    const closeDrawer = () => {
+      drawer.classList.add('-translate-x-full');
+      overlay.classList.add('invisible', 'opacity-0');
+    };
+
+    openBtn.addEventListener('click', openDrawer);
+    closeBtn.addEventListener('click', closeDrawer);
+    overlay.addEventListener('click', closeDrawer);
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,638 @@
+{
+    "Fasilitas Keamanan": [
+        {
+            "id": 4,
+            "nama": "Polresta Pangkalpinang",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jalan Rasakunda",
+            "longitude": 106.116696596146,
+            "latitude": -2.14172239568825,
+            "rating": 4.7,
+            "sub_kategori": "Polisi Resor Kota"
+        },
+        {
+            "id": 9,
+            "nama": "Kantor Sat pol PP",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Sebrak Bank BTN, Jl. Depati Hamzah",
+            "longitude": 106.128326654434,
+            "latitude": -2.13593822110545,
+            "rating": 4.5,
+            "sub_kategori": "Sat Pol PP"
+        },
+        {
+            "id": 2,
+            "nama": "Pos Damkar Pangkalpinang",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. Jendral Sudirman No.1",
+            "longitude": 106.114110946655,
+            "latitude": -2.11999008310051,
+            "rating": 4.3,
+            "sub_kategori": "Pemadam Kebakaran"
+        },
+        {
+            "id": 7,
+            "nama": "Polsek Gerunggang ",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Tua Tunu ",
+            "longitude": 106.090443134308,
+            "latitude": -2.13601327077622,
+            "rating": 4.2,
+            "sub_kategori": "Polisi Sektor "
+        },
+        {
+            "id": 3,
+            "nama": "Posko Pemadam Kebakaran (eks terminal selindung)",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Selindung Baru, Gabek, Pangkal Pinang City, Bangka Belitung Islands ",
+            "longitude": 106.116336,
+            "latitude": -2.092554,
+            "rating": 4.2,
+            "sub_kategori": "Pemadam Kebakaran"
+        }
+    ],
+    "Fasilitas Olahraga": [
+        {
+            "id": 30,
+            "nama": "Lapangan Basket Bukit Baru ( Portal )",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jalan Permata No.305A",
+            "longitude": 106.120945215225,
+            "latitude": -2.13236263611587,
+            "rating": 5.0,
+            "sub_kategori": "Tempat Badminton"
+        },
+        {
+            "id": 22,
+            "nama": "Lapangan Tenis Alun Alun Taman Merdeka",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jalan Alexander",
+            "longitude": 106.149607300758,
+            "latitude": -2.12894786428402,
+            "rating": 4.9,
+            "sub_kategori": "Lapangan Futsal"
+        },
+        {
+            "id": 33,
+            "nama": "GOR BASKET BMNL",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. Yos Sudarso, Gabek Dua, Kec. Gabek, Kota Pangkal Pinang, Kepulauan Bangka Belitung 33172",
+            "longitude": 106.115497,
+            "latitude": -2.101168,
+            "rating": 4.9,
+            "sub_kategori": "Tempat Basket"
+        },
+        {
+            "id": 40,
+            "nama": "Retro&#039;s GYM",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jalan Solihin GP Jalan Sungai Selan",
+            "longitude": 106.099145561457,
+            "latitude": -2.14313761209647,
+            "rating": 4.7,
+            "sub_kategori": "Tempat GYM"
+        },
+        {
+            "id": 31,
+            "nama": "PB wijaya19",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Bacang, Kec. Bukitintan, Kota Pangkal Pinang, Kepulauan Bangka Belitung ",
+            "longitude": 106.138538217,
+            "latitude": -2.1280623,
+            "rating": 4.7,
+            "sub_kategori": "Tempat Badminton"
+        }
+    ],
+    "Fasilitas Sosial": [
+        {
+            "id": 56,
+            "nama": "Pemakaman Dekat Kacang Pedang",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl.Parit Lalang,No Kelurahan,Parit Lalang,Kec Rangkui,Kota Pangkal Pinang Kepulauan Bangka Belitung",
+            "longitude": 106.103011,
+            "latitude": -2.152247,
+            "rating": 5.0,
+            "sub_kategori": "Pemakaman Umum"
+        },
+        {
+            "id": 49,
+            "nama": "Panti Asuhan MUHAMMADIYAH",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jln.Sampur Rt.03,Rw.001,Kel.Sinar Bulan,Kec.Bukit Intan,Kota Pangkal Pinang,Kepulauan Bangka Belitung",
+            "longitude": 106.166208,
+            "latitude": -2.15526,
+            "rating": 5.0,
+            "sub_kategori": "Panti Asuhan"
+        },
+        {
+            "id": 48,
+            "nama": "Panti Asuhan Bhakti Kasih Siti Anna",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jln.Depati Hamzah, Semabung Lama, Kec.Bukit Intan, Kota Pangkal Pinang, Kepulauan Bangka Belitung",
+            "longitude": 106.125035,
+            "latitude": -2.13572,
+            "rating": 5.0,
+            "sub_kategori": "Panti Asuhan"
+        },
+        {
+            "id": 47,
+            "nama": "Panti Asuhan Aisyiyah",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl.Depati Hamzah,Semabung lama, Kec.Bukitintan,Kota Pangkal Pinang,Kepulauan Bangka Belitung",
+            "longitude": 106.125035,
+            "latitude": -2.13572,
+            "rating": 5.0,
+            "sub_kategori": "Panti Asuhan"
+        },
+        {
+            "id": 46,
+            "nama": "Panti Asuhan ALKHORIYAH",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jln.Moh. Toyib,Kacang Pedang,Kec.Gerunggang,Kota Pangkal Pinang,Kepulauan Bangka Belitung",
+            "longitude": 106.104769,
+            "latitude": -2.127828,
+            "rating": 5.0,
+            "sub_kategori": "Panti Asuhan"
+        }
+    ],
+    "Fasilitas Umum": [
+        {
+            "id": 99,
+            "nama": "Ramayana Pangkalpinang",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jalan Jendral Sudirman No.8",
+            "longitude": 106.111342906952,
+            "latitude": -2.11526725837105,
+            "rating": 5.0,
+            "sub_kategori": "Mall"
+        },
+        {
+            "id": 117,
+            "nama": "Terminal Grimaya",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Bukitbesar, Kec. Girimaya, Kota Pangkal Pinang, Kepulauan Bangka Belitung ",
+            "longitude": 106.121789117,
+            "latitude": -2.1468515,
+            "rating": 5.0,
+            "sub_kategori": "Transportasi Umum"
+        },
+        {
+            "id": 121,
+            "nama": "OKE MART Wifi Corner",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. A. Yani, RT. 01 / RW. 03, Batin Tikal, Kec. Taman Sari, Kota Pangkal Pinang, Kepulauan Bangka Belitung 33684",
+            "longitude": 106.110180632364,
+            "latitude": -2.11485976737081,
+            "rating": 5.0,
+            "sub_kategori": "Wifi Corner"
+        },
+        {
+            "id": 76,
+            "nama": "Dealer Honda Asia Surya Perkasa Pangkalpinang",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. A. Yani No.147, Rw. Bangun, Kec. Taman Sari, Kota Pangkal Pinang, Kepulauan Bangka Belitung ",
+            "longitude": 106.107720217,
+            "latitude": "" ,
+            "rating": 5.0,
+            "sub_kategori": "Dealer"
+        },
+        {
+            "id": 77,
+            "nama": "Sentral Yamaha ",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. Jendral Sudirman No.24b, Air Salemba, Kec. Gabek, Kota Pangkal Pinang, Kepulauan Bangka Belitung ",
+            "longitude": 106.110108117,
+            "latitude": -2.1093405,
+            "rating": 5.0,
+            "sub_kategori": "Dealer"
+        }
+    ],
+    "Kesehatan": [
+        {
+            "id": 128,
+            "nama": "Apotek K24",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. Soekarno-Hatta No.2",
+            "longitude": 106.121597528327,
+            "latitude": -2.14133535515014,
+            "rating": 5.0,
+            "sub_kategori": "Apotek"
+        },
+        {
+            "id": 124,
+            "nama": "Apotek Fuji",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. Harmoni B - 6",
+            "longitude": 106.117827951875,
+            "latitude": -2.13565678480737,
+            "rating": 5.0,
+            "sub_kategori": "Apotek"
+        },
+        {
+            "id": 126,
+            "nama": "Apotek I - Farma",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. Solihin GP",
+            "longitude": 106.098164677669,
+            "latitude": -2.14460000098617,
+            "rating": 5.0,
+            "sub_kategori": "Apotek"
+        },
+        {
+            "id": 127,
+            "nama": "Apotek I-Farma 2",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jalan Mentok, Asam, Kec Rangkui",
+            "longitude": 106.099868416786,
+            "latitude": -2.13715107694286,
+            "rating": 5.0,
+            "sub_kategori": "Apotek"
+        },
+        {
+            "id": 133,
+            "nama": "Bidan Desi dan Bidan Fafa",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jln.Sriwijaya,Kec.Grimaya,Kota Pangkal Pinang,Kepulauan Bangka Belitung",
+            "longitude": 106.116078,
+            "latitude": -2.144895,
+            "rating": 5.0,
+            "sub_kategori": "Bidan"
+        }
+    ],
+    "Kesehatan ": [
+        {
+            "id": 165,
+            "nama": "Al Fatih Sunat Center",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. Depati Hamzah No.360-361, Bacang, Kec. Bukitintan, Kota Pangkal Pinang, Kepulauan Bangka Belitung 33684",
+            "longitude": 106.137444,
+            "latitude": -2.137053,
+            "rating": 5.0,
+            "sub_kategori": "Tempat Khitan"
+        }
+    ],
+    "Pemerintah": [
+        {
+            "id": 168,
+            "nama": "BPKH Wilayah XIII Pangkalpinang",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. Raya Pasir Padi, Air Itam, Kec. Bukitintan, Kota Pangkal Pinang, Kepulauan Bangka Belitung  ",
+            "longitude": "" ,
+            "latitude": "",
+            "rating": 5.0,
+            "sub_kategori": "OPD"
+        },
+        {
+            "id": 178,
+            "nama": "Lapas Perempuan Kelas II Pangkalpinang",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. Sanggul Dewa No.1, Batin Tikal, Kec. Taman Sari, Kota Pangkal Pinang, Kepulauan Bangka Belitung",
+            "longitude": "",
+            "latitude": "",
+            "rating": 5.0,
+            "sub_kategori": "OPD"
+        },
+        {
+            "id": 166,
+            "nama": "BPJS Kesehatan",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. Stania, Taman Bunga, Kec. Gerunggang, Kota Pangkal Pinang, Kepulauan Bangka Belitung ",
+            "longitude": "",
+            "latitude": "",
+            "rating": 4.9,
+            "sub_kategori": "OPD"
+        },
+        {
+            "id": 176,
+            "nama": "Kejaksaan Negeri Tinggi Paangkalpinang",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. Bukit Intan No.1, Bukitintan, Kec. Girimaya, Kota Pangkal Pinang, Kepulauan Bangka Belitung",
+            "longitude": "",
+            "latitude": "",
+            "rating": 4.9,
+            "sub_kategori": "OPD"
+        },
+        {
+            "id": 181,
+            "nama": "RUPBASAN KELAS II PANGKALPINANG ",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. Kutilang RT.RW. O6/02 Air Kepala Tujuh, Tua Tunu, Kec. Gerunggang, Kota Pangkal Pinang, Kepulauan Bangka Belitung  ",
+            "longitude": "",
+            "latitude": "",
+            "rating": 4.8,
+            "sub_kategori": "OPD"
+        }
+    ],
+    "Pemerintahan": [
+        {
+            "id": 233,
+            "nama": "Badan Kepegawaian dan Pengembangan Sumber Daya Manusia Daerah",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. Rasakunda,  Kel. Sriwijaya Kec. Girimaya Kota Pangkal Pinang, Kepulauan Bangka Belitung , Indonesia",
+            "longitude": 106.115854025528,
+            "latitude": -2.14154982221401,
+            "rating": 5.0,
+            "sub_kategori": "OPD"
+        },
+        {
+            "id": 231,
+            "nama": "Kelurahan Temberan",
+            "deskripsi": "Fasilitas perangkat daerah yang bertanggung jawab atas penyelenggaraan pemerintahan",
+            "alamat": "Air Itam, Bukitintan, Pangkal Pinang City, Bangka Belitung Islands ",
+            "longitude": 106.158125956306,
+            "latitude": -2.13317599555022,
+            "rating": 5.0,
+            "sub_kategori": "Kelurahan"
+        },
+        {
+            "id": 230,
+            "nama": "Kelurahan Sriwijaya ",
+            "deskripsi": "Fasilitas perangkat daerah yang bertanggung jawab atas penyelenggaraan pemerintahan",
+            "alamat": "Jl. Rasakunda No.25, Sriwijaya, Kec. Girimaya, Kota Pangkal Pinang, Kepulauan Bangka Belitung ",
+            "longitude": 106.116637548329,
+            "latitude": -2.14412611614527,
+            "rating": 5.0,
+            "sub_kategori": "Kelurahan"
+        },
+        {
+            "id": 236,
+            "nama": "Badan Penanggulangan Bencana Daerah",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. Soekarno Hatta, Bukitbesar, Kec. Girimaya, Kota Pangkal Pinang, Kepulauan Bangka Belitung",
+            "longitude": 106.124136325528,
+            "latitude": -2.1436429012825,
+            "rating": 5.0,
+            "sub_kategori": "OPD"
+        },
+        {
+            "id": 245,
+            "nama": "Dinas Pariwisata",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. Rasakunda Sriwijaya Girimaya Pangkal Pinang City, Bangka Belitung Islands 33684, Indonesia",
+            "longitude": 106.116362667857,
+            "latitude": -2.1429459651382,
+            "rating": 5.0,
+            "sub_kategori": "OPD"
+        }
+    ],
+    "Pendidikan": [
+        {
+            "id": 372,
+            "nama": "SMK Negeri 2 Pangkalpinang",
+            "deskripsi": "Fasilitas jenjang pendidikan formal pertama dalam sistem pendidikan Indonesia",
+            "alamat": "JL. SUMEDANG",
+            "longitude": 106.101055696692,
+            "latitude": -2.12428416189908,
+            "rating": 5.0,
+            "sub_kategori": "SMK"
+        },
+        {
+            "id": 371,
+            "nama": "SMK Negeri 1 Pangkalpinang",
+            "deskripsi": "Fasilitas jenjang pendidikan formal pertama dalam sistem pendidikan Indonesia",
+            "alamat": "Jalan Merdeka No.90",
+            "longitude": 106.111490754363,
+            "latitude": -2.12080366129811,
+            "rating": 5.0,
+            "sub_kategori": "SMK"
+        },
+        {
+            "id": 369,
+            "nama": "SMAS Santo Yosef Pangkalpinang",
+            "deskripsi": "Fasilitas jenjang pendidikan formal pertama dalam sistem pendidikan Indonesia",
+            "alamat": "JL. SOLIHIN",
+            "longitude": 106.096007534555,
+            "latitude": -2.14376140364248,
+            "rating": 5.0,
+            "sub_kategori": "SMA"
+        },
+        {
+            "id": 363,
+            "nama": "SMA Negeri 1 Pangkalpinang",
+            "deskripsi": "Fasilitas jenjang pendidikan formal pertama dalam sistem pendidikan Indonesia",
+            "alamat": "JL. USMAN AMBON",
+            "longitude": 106.104955239022,
+            "latitude": -2.12473168343419,
+            "rating": 5.0,
+            "sub_kategori": "SMA"
+        },
+        {
+            "id": 384,
+            "nama": "SMP Budi Mulia Pangkalpinang",
+            "deskripsi": "Fasilitas jenjang pendidikan formal pertama dalam sistem pendidikan Indonesia",
+            "alamat": "Jl. Budimulia No. 107",
+            "longitude": 106.116936577073,
+            "latitude": -2.12676739099926,
+            "rating": 5.0,
+            "sub_kategori": "SMP"
+        }
+    ],
+    "Pendidikan ": [
+        {
+            "id": 416,
+            "nama": "Bimbel Magic Match (MMC)",
+            "deskripsi": "Fasilitas jenjang pendidikan formal pertama dalam sistem pendidikan Indonesia",
+            "alamat": "Jl. Natuna, Gabek Dua, Kec. Gabek, Kota Pangkal Pinang, Kepulauan Bangka Belitung  ",
+            "longitude": "",
+            "latitude": "",
+            "rating": 5.0,
+            "sub_kategori": "Bimbingan Belajar"
+        },
+        {
+            "id": 417,
+            "nama": "Kumon Graha Rosmania",
+            "deskripsi": "Fasilitas jenjang pendidikan formal pertama dalam sistem pendidikan Indonesia",
+            "alamat": "Jl. Padang Baru, Padang Baru, Kec. Pangkalan Baru, Kabupaten Bangka Tengah, Kepulauan Bangka belitung",
+            "longitude": 106.149969,
+            "latitude": -2.16122,
+            "rating": 5.0,
+            "sub_kategori": "Bimbingan Belajar"
+        },
+        {
+            "id": 415,
+            "nama": "Bimbel Gemilang",
+            "deskripsi": "Fasilitas jenjang pendidikan formal pertama dalam sistem pendidikan Indonesia",
+            "alamat": "Air Kepala Tujuh, Jl. Murai, Tua Tunu, Kec. Gerunggang, Kota Pangkal Pinang, Kepulauan Bangka Belitung  ",
+            "longitude": "",
+            "latitude": "",
+            "rating": 5.0,
+            "sub_kategori": "Bimbingan Belajar"
+        },
+        {
+            "id": 420,
+            "nama": "Yayasan Kasih Baptis",
+            "deskripsi": "Fasilitas jenjang pendidikan formal pertama dalam sistem pendidikan Indonesia",
+            "alamat": "Jl. Yang Zubaidah No.03 Blok 21-26, Bintang, Kec. Rangkui, Kota Pangkal Pinang, Kepulauan Bangka Belitung  ",
+            "longitude": "",
+            "latitude": "",
+            "rating": 4.8,
+            "sub_kategori": "SD"
+        },
+        {
+            "id": 424,
+            "nama": "TK Kutilang I",
+            "deskripsi": "Fasilitas jenjang pendidikan formal pertama dalam sistem pendidikan Indonesia",
+            "alamat": "Jl. Pikas II Bukit Baru No.5, Air Salemba, Kec. Gabek, Kota Pangkal Pinang, Kepulauan Bangka Belitung  ",
+            "longitude": "",
+            "latitude": "",
+            "rating": 4.7,
+            "sub_kategori": "TK"
+        }
+    ],
+    "Tempat Ibadah": [
+        {
+            "id": 517,
+            "nama": "Vihara Vimalakirti PBDNSI Pangkalpinang Bangka",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "JL. Stasiun Induk No.21, Semabung Lama, Kec. Bukitintan, Kota Pangkal Pinang, Kepulauan Bangka Belitung",
+            "longitude": 106.129335796692,
+            "latitude": -2.13174142741734,
+            "rating": 5.0,
+            "sub_kategori": "Vihara"
+        },
+        {
+            "id": 446,
+            "nama": "Masjid AL Alaa ",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. Stania No.181, RT.007/RW.003, Taman Bunga, Kec. Gerunggang, Kota Pangkal Pinang, Kepulauan Bangka Belitung ",
+            "longitude": 106.096701512034,
+            "latitude": -2.11130732261066,
+            "rating": 5.0,
+            "sub_kategori": "Mesjid"
+        },
+        {
+            "id": 516,
+            "nama": "Vihara Satya Dharma Pangkalpinang",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Air Itam, Kec. Bukitintan, Kota Pangkal Pinang, Kepulauan Bangka Belitung ",
+            "longitude": 106.176562167857,
+            "latitude": -2.13181044883665,
+            "rating": 5.0,
+            "sub_kategori": "Vihara"
+        },
+        {
+            "id": 443,
+            "nama": "Kelenteng Siban",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Bacang, Bukitintan, Pangkal Pinang City, Bangka Belitung Islands ",
+            "longitude": 106.142074350668,
+            "latitude": -2.13103386306734,
+            "rating": 5.0,
+            "sub_kategori": "Klenteng"
+        },
+        {
+            "id": 442,
+            "nama": "Kelenteng Santi Bhakti",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": " Jl. Kalamaya, Bacang, Kec. Bukitintan, Kota Pangkal Pinang, Kepulauan Bangka Belitung ",
+            "longitude": 106.140915540869,
+            "latitude": -2.13922317127461,
+            "rating": 5.0,
+            "sub_kategori": "Klenteng"
+        }
+    ],
+    "UMKM": [
+        {
+            "id": 561,
+            "nama": "Kafe Hayalan ",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan offee shop kini telah menjadi bagian dari gaya hidup modern",
+            "alamat": "Jl. Kapten Sulaiman Arief No.170, Masjid Jamik, Kec. Rangkui, Kota Pangkal Pinang, Kepulauan Bangka Belitung",
+            "longitude": 106.109242,
+            "latitude": -2.13091,
+            "rating": 5.0,
+            "sub_kategori": "Kafe"
+        },
+        {
+            "id": 547,
+            "nama": "PUJAKO",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. Jendral Sudirman, Opas Indah, Kec. Taman Sari, Kota Pangkal Pinang, Kepulauan Bangka Belitung ",
+            "longitude": "",
+            "latitude": "",
+            "rating": 5.0,
+            "sub_kategori": "Handphone"
+        },
+        {
+            "id": 545,
+            "nama": "Mybox Store Official",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. Jendral Sudirman Ruko No.1, Opas Indah, Kec. Taman Sari, Kota Pangkal Pinang, Kepulauan Bangka Belitung",
+            "longitude": "",
+            "latitude": "",
+            "rating": 5.0,
+            "sub_kategori": "Handphone"
+        },
+        {
+            "id": 655,
+            "nama": "Rumah Makan Minang Baru",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jln.Kapten Munzir No.165,Batin Tikal,Kec.Taman Sari,Kota Pangkal Pinang,Kepulauan Bangka Belitung",
+            "longitude": 106.112056,
+            "latitude": -2.122694,
+            "rating": 5.0,
+            "sub_kategori": "Restoran"
+        },
+        {
+            "id": 546,
+            "nama": "PSTORE Pangkalpinang ",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. KH. Abdurahman Siddik, Gedung Nasional, Kec. Taman Sari, Kota Pangkal Pinang, Kepulauan Bangka Belitung",
+            "longitude": "",
+            "latitude": "",
+            "rating": 5.0,
+            "sub_kategori": "Handphone"
+        }
+    ],
+    "Wisata": [
+        {
+            "id": 683,
+            "nama": "Masjid Raya Tua Tunu",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jalan Bukit Merapin, Bukit Merapin, Kec. Gerunggang, Kota Pangkal Pinang, Kepulauan Bangka Belitung 33173",
+            "longitude": 106.071956488792,
+            "latitude": -2.10641663061365,
+            "rating": 5.0,
+            "sub_kategori": "Religi"
+        },
+        {
+            "id": 697,
+            "nama": "Tugu 0 Kilometer",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan monumen berbentuk koin kuno, Picis Van Pangkalpinang, yang pernah digunakan di kota tersebut pada tahun 1802. ",
+            "alamat": "V4H7+WCC, Opas Indah, Taman Sari, Pangkal Pinang City, Bangka Belitung Islands 33684",
+            "longitude": 106.113636368802,
+            "latitude": -2.12026776973215,
+            "rating": 5.0,
+            "sub_kategori": "Tugu"
+        },
+        {
+            "id": 699,
+            "nama": "Tugu Simpang Lima",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. Theresia, Bintang, Kec. Rangkui, Kota Pangkal Pinang, Kepulauan Bangka Belitung 33684",
+            "longitude": 106.109772567487,
+            "latitude": -2.13469762269654,
+            "rating": 5.0,
+            "sub_kategori": "Tugu"
+        },
+        {
+            "id": 694,
+            "nama": "Jembatan Emas",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Jl. Jemb. Emas Baturusa, Air Anyir, Kec. Merawang, Kabupaten Bangka, Kepulauan Bangka Belitung ",
+            "longitude": "",
+            "latitude": "",
+            "rating": 5.0,
+            "sub_kategori": "Taman Bermain"
+        },
+        {
+            "id": 695,
+            "nama": "Taman Citraland Botanical City Pangkalpinang",
+            "deskripsi": "Fasilitas pelayanan publik di lingkungan pemerintahan daerah.",
+            "alamat": "Bacang, Kec. Bukitintan, Kota Pangkal Pinang, Kepulauan Bangka Belitung  ",
+            "longitude": "",
+            "latitude": "",
+            "rating": 4.6,
+            "sub_kategori": "Taman Bermain"
+        }
+    ]
+}

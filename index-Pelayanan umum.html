@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berita - Senyum PGK</title>
+
+  <!-- Font & Icon -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* Animasi Halus */
+    .fade-in {
+      animation: fadeIn 1.2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-700">
+
+  <!-- HEADER -->
+<header id="mainHeader" class="fixed w-full bg-transparent z-50 transition-all duration-300">
+  <div class="container mx-auto flex justify-between items-center px-8 py-4">
+    <div class="flex items-center space-x-3">
+      <img src="/image/logo senyum.png" alt="Logo Senyum" class="w-40">
+    </div>
+    <nav id="navMenu" class="flex flex-wrap justify-center gap-4 text-white font-semibold text-lg md:text-xl">
+      <a href="index-beranda.html" class="hover:text-sky-500 transition">Beranda</a>
+      <a href="index-informasi umum.html" class="hover:text-sky-500 transition">Informasi Umum</a>
+      <a href="index-Pelayanan umum.html" class="text-sky-500 transition underline">Berita</a>
+      <a href="index-peta sebaran.html" class="hover:text-sky-500 transition">Peta Sebaran</a>
+      <a href="index-hubungi kami.html" class="hover:text-sky-500 transition">Hubungi Kami</a>
+      <a href="index-FAQ.html" class="hover:text-sky-500 transition">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+const header = document.getElementById('mainHeader');
+const navMenu = document.getElementById('navMenu');
+
+// Nonaktifkan scroll restoration browser
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+function checkScroll() {
+  if(window.scrollY > 50){
+    // Saat scroll >50px → bg putih + teks gelap
+    header.classList.add('bg-white', 'shadow-md');
+    header.classList.remove('bg-transparent');
+    navMenu.classList.remove('text-white'); // hapus teks gray
+    navMenu.classList.add('text-gray-700');
+  } else {
+    // Saat di atas → bg transparan + teks gray
+    header.classList.remove('bg-white', 'shadow-md');
+    header.classList.add('bg-transparent');
+    navMenu.classList.remove('text-gray-700');
+    navMenu.classList.add('text-gray-800'); // teks gray
+  }
+}
+
+// Scroll ke atas saat load dan set warna teks awal
+window.addEventListener('load', () => {
+  window.scrollTo(0,0);
+  checkScroll(); // ← ini pastikan teks gray muncul saat load
+});
+
+// Jalankan saat scroll
+window.addEventListener('scroll', checkScroll);
+
+// Hover header → bg putih + teks gelap
+header.addEventListener('mouseenter', () => {
+  header.classList.add('bg-white', 'shadow-md');
+  header.classList.remove('bg-transparent');
+  navMenu.classList.remove('text-gray-400');
+  navMenu.classList.add('text-gray-700');
+});
+
+header.addEventListener('mouseleave', () => {
+  checkScroll(); // kembali sesuai posisi scroll
+});
+</script>
+
+  <!-- HERO SECTION -->
+  <section class="pt-32 pb-20 bg-gradient-to-b from-sky-100 to-white text-center fade-in">
+    <div class="container mx-auto px-6">
+      <h1 class="text-4xl md:text-5xl font-bold text-stone-500 mb-4">
+        Berita <span class="text-sky-600">Umum</span>
+      </h1>
+      <p class="text-lg md:text-xl text-gray-500 mb-8">
+        Temukan berbagai informasi terbaru mengenai event dan acara seputaran Pangkalpinang.
+      </p>
+    </div>
+  </section>
+      
+    <!-- Search + Tags -->
+    <div class="flex flex-col items-center space-y-4 mt-8">
+
+      <!-- Search -->
+      <div class="relative w-full max-w-md">
+        <input 
+          type="text" 
+          placeholder="Kata Kunci Pelayanan..." 
+          class="w-full rounded-full border border-gray-300 px-5 py-3 shadow-md focus:outline-none focus:ring-2 focus:ring-sky-400"
+        />
+        <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-sky-500 transition">
+          🔍
+        </button>
+      </div>
+
+      <!-- Tags -->
+      <div class="flex flex-wrap justify-center gap-2" id="tagContainer">
+        <button class="px-4 py-2 border border-orange-400 text-sm rounded-full hover:bg-orange-100 transition"
+                onclick="toggleTag(this)">Layanan Baru</button>
+        <button class="px-4 py-2 border border-orange-400 text-sm rounded-full hover:bg-orange-100 transition"
+                onclick="toggleTag(this)">Izin Usaha</button>
+        <button class="px-4 py-2 border border-orange-400 text-sm rounded-full hover:bg-orange-100 transition"
+                onclick="toggleTag(this)">Pengajuan</button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+<footer class="bg-gradient-to-b from-white to-sky-200 text-gray-700 text-center py-10 mt-10 rounded-t-3xl">
+    <div class="max-w-3xl mx-auto px-6 space-y-5">
+      <img src="/image/logo senyum.png" alt="Logo Senyum" class="w-32 mx-auto">
+      <p class="text-lg font-medium">Semua Bisa Nyari Informasi Umum</p>
+
+      <div class="flex justify-center footer-icons space-x-5 mt-3">
+  <a href="https://www.facebook.com/profile.php?id=100068276525787" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384005.png" class="w-8" alt="Facebook">
+  </a>
+  <a href="https://www.instagram.com/diskominfo_pkp?utm_source=ig_web_button_share_sheet&igsh=OXo4bzI2eDBxMTM2" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384015.png" class="w-8" alt="Instagram">
+  </a>
+  <a href="https://x.com/diskominfo_pgk" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384017.png" class="w-8" alt="Twitter">
+  </a>
+</div>
+
+      <div class="mt-6 text-sm">
+        <p>Jalan Terminal Girimaya, Kelurahan Bukit Besar, Pangkalpinang</p>
+        <p>Telp: (0717) 423473</p>
+        <p class="mt-4 text-gray-500 text-xs">© 2025 Senyum PGK. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

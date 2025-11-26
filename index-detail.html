@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Pemadam Kebakaran - Senyum PGK</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font & Icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a2d9d5a64f.js" crossorigin="anonymous"></script>
+
+  <style>
+    body { font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+    .fade-in { animation: fadeIn 1s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px);} to { opacity: 1; transform: translateY(0);} }
+  </style>
+</head>
+
+<body class="bg-white text-gray-700">
+
+  <!-- HEADER -->
+<header id="mainHeader" class="fixed w-full bg-transparent z-50 transition-all duration-500">
+  <div class="container mx-auto flex justify-between items-center px-8 py-4">
+    <div class="flex items-center space-x-3">
+      <img src="/image/logo senyum.png" alt="Logo Senyum" class="w-40">
+    </div>
+    <nav>
+      <ul id="navMenu" class="flex flex-wrap justify-center gap-4 text-white font-semibold text-lg md:text-xl">
+        <li><a href="index-beranda.html" class="hover:text-sky-300 transition">Beranda</a></li>
+        <li><a href="index-informasi umum.html" class="hover:text-sky-300 transition">Informasi Umum</a></li>
+        <li><a href="index-Pelayanan umum.html" class="hover:text-sky-300 transition">Berita</a></li>
+        <li><a href="index-peta sebaran.html" class="hover:text-sky-300 transition">Peta Sebaran</a></li>
+        <li><a href="index-hubungi kami.html" class="hover:text-sky-300 transition">Hubungi Kami</a></li>
+        <li><a href="index-FAQ.html" class="hover:text-sky-300 transition">FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+const header = document.getElementById('mainHeader');
+const navMenu = document.getElementById('navMenu');
+
+window.addEventListener('scroll', () => {
+  if(window.scrollY > 50){
+    // Saat scroll, bg solid + teks gelap
+    header.classList.add('bg-white', 'shadow-md');
+    header.classList.remove('bg-transparent');
+    navMenu.classList.remove('text-white');
+    navMenu.classList.add('text-gray-700');
+  } else {
+    // Saat top, bg transparan + teks putih
+    header.classList.remove('bg-white', 'shadow-md');
+    header.classList.add('bg-transparent');
+    navMenu.classList.remove('text-gray-700');
+    navMenu.classList.add('text-gray-700');
+  }
+});
+</script>
+
+  <!-- MAIN -->
+  <main class="pt-32 pb-20 px-6 fade-in">
+    <div id="content" class="text-center">
+      <p class="text-gray-500 text-xl">Memuat data fasilitas...</p>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-gradient-to-b from-white to-sky-200 text-gray-700 text-center py-10 mt-10 rounded-t-3xl">
+    <div class="max-w-3xl mx-auto px-6 space-y-5">
+      <img src="/image/logo senyum.png" alt="Logo Senyum" class="w-32 mx-auto">
+      <p class="text-lg font-medium">Semua Bisa Nyari Informasi Umum</p>
+      <div class="flex justify-center footer-icons space-x-5 mt-3">
+  <a href="https://www.facebook.com/profile.php?id=100068276525787" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384005.png" class="w-8" alt="Facebook">
+  </a>
+  <a href="https://www.instagram.com/diskominfo_pkp?utm_source=ig_web_button_share_sheet&igsh=OXo4bzI2eDBxMTM2" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384015.png" class="w-8" alt="Instagram">
+  </a>
+  <a href="https://x.com/diskominfo_pgk" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384017.png" class="w-8" alt="Twitter">
+  </a>
+</div>
+      <div class="mt-6 text-sm">
+        <p>Jalan Terminal Girimaya, Kelurahan Bukit Besar, Pangkalpinang</p>
+        <p>Telp: (0717) 423473</p>
+        <p class="mt-4 text-gray-500 text-xs">© 2025 Senyum PGK. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+  async function getDetailFasilitas() {
+    const params = new URLSearchParams(window.location.search);
+    let id = params.get("id_fasilitas") || params.get("id");
+
+    const container = document.getElementById("content");
+
+    if (!id || id === "undefined") {
+      container.innerHTML = "<p class='text-red-500 text-lg'>ID fasilitas tidak ditemukan di URL.</p>";
+      return;
+    }
+
+    console.log("Memanggil API untuk id:", id);
+    const apiUrl = `http://localhost/belajar_buat_api/api/api_fasilitas.php?id=${encodeURIComponent(id)}`;
+
+    try {
+      const response = await fetch(apiUrl);
+      if (!response.ok) throw new Error('Gagal respons API');
+      const json = await response.json();
+
+      if (json.status !== "success" || !json.data) {
+        container.innerHTML = "<p class='text-red-500 text-lg'>Data fasilitas tidak ditemukan.</p>";
+        return;
+      }
+
+      const f = json.data;
+      const ratingValue = f.rating ? Number(f.rating) : 0; // default 0 jika tidak ada
+
+      container.innerHTML = `
+        <div class="text-center mb-14">
+          <h1 class="text-4xl md:text-5xl font-bold text-gray-700">${f.nama_fasilitas || '-'}</h1>
+          <p class="text-lg md:text-xl text-sky-600 font-semibold mt-2">${f.kategori || '-'}</p>
+        </div>
+
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-center max-w-6xl mx-auto gap-10">
+
+          <!-- GAMBAR -->
+          <div class="w-full md:w-1/2">
+            <div class="relative overflow-hidden rounded-2xl shadow-xl group">
+              <img 
+                src="${f.foto || '/image/default.jpg'}" 
+                alt="${f.nama_fasilitas || ''}" 
+                class="object-cover w-full h-[420px] md:h-[480px] transition-transform duration-500 group-hover:scale-105"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            </div>
+            <p class="mt-4 text-gray-500 text-sm italic text-center">Gambar fasilitas ${f.nama_fasilitas || '-'}</p>
+          </div>
+
+          <!-- INFORMASI -->
+          <div class="w-full md:w-1/2 flex flex-col gap-4 text-lg">
+            
+          <!-- RATING BINTANG GRADASI -->
+<div class="flex justify-center items-center -mt-16 gap-2 mb-4">
+  ${[1,2,3,4,5].map(i => {
+    const fullStars = Math.floor(ratingValue);
+    const decimal = ratingValue - fullStars;
+    if(i <= fullStars) {
+      return `<i class="fa-solid fa-star text-yellow-400 text-3xl"></i>`;
+    } else if(i === fullStars + 1 && decimal > 0) {
+      // bintang parsial
+      return `<i class="fa-solid fa-star text-gray-300 text-3xl relative overflow-hidden" style="background: linear-gradient(to right, #facc15 ${decimal*100}%, #d1d5db ${decimal*100}%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>`;
+    } else {
+      return `<i class="fa-solid fa-star text-gray-300 text-3xl"></i>`;
+    }
+  }).join('')}
+  <span class="text-gray-500 text-lg">(${ratingValue.toFixed(1)})</span>
+</div>
+
+            <div class="flex items-center border rounded-lg px-4 py-3 shadow-sm bg-white hover:shadow-md transition">
+              <span class="text-orange-500 mr-3 text-xl"><i class="fa-solid fa-location-dot"></i></span>
+              <span>${f.alamat || '-'}</span>
+            </div>
+            <div class="flex items-center border rounded-lg px-4 py-3 shadow-sm bg-white hover:shadow-md transition">
+              <span class="text-orange-500 mr-3 text-xl"><i class="fa-solid fa-city"></i></span>
+              <span>${f.kecamatan || '-'}</span>
+            </div>
+            <div class="flex items-center border rounded-lg px-4 py-3 shadow-sm bg-white hover:shadow-md transition">
+              <span class="text-orange-500 mr-3 text-xl"><i class="fa-solid fa-house"></i></span>
+              <span>${f.kelurahan || '-'}</span>
+            </div>
+            <div class="flex items-center border rounded-lg px-4 py-3 shadow-sm bg-white hover:shadow-md transition">
+              <span class="text-orange-500 mr-3 text-xl"><i class="fa-solid fa-envelope"></i></span>
+              <span>${f.kodepos || '-'}</span>
+            </div>
+            <div class="flex items-center border rounded-lg px-4 py-3 shadow-sm bg-white hover:shadow-md transition">
+              <span class="text-orange-500 mr-3 text-xl"><i class="fa-solid fa-phone"></i></span>
+              <span>${f.telepon || '-'}</span>
+            </div>
+          </div>
+
+        </div>
+
+        <section class="mt-16 text-center">
+          <h2 class="text-2xl md:text-3xl font-bold text-gray-700 mb-6">Lokasi ${f.nama_fasilitas || ''}</h2>
+          <div class="max-w-5xl mx-auto rounded-3xl overflow-hidden shadow-lg border border-gray-200">
+            <iframe
+              src="https://www.google.com/maps?q=${f.latitude || 0},${f.longitude || 0}&hl=id&z=15&output=embed"
+              width="100%" height="450" style="border:0;" allowfullscreen loading="lazy">
+            </iframe>
+          </div>
+        </section>
+      `;
+    } catch (err) {
+      console.error(err);
+      container.innerHTML = "<p class='text-red-500 text-lg'>Terjadi kesalahan saat memuat data.</p>";
+    }
+  }
+
+  getDetailFasilitas();
+  </script>
+
+</body>
+</html>

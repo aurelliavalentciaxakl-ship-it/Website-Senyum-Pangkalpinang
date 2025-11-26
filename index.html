@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* DOT kecil → membesar */
+    @keyframes showDot {
+      0% { opacity: 0; transform: scale(1); }
+      100% { opacity: 1; transform: scale(93.5); }
+    }
+    /* DOT mengecil → hilang */
+    @keyframes showDot2 {
+      0% { opacity: 1; transform: scale(93.5); }
+      100% { opacity: 0; transform: scale(1); }
+    }
+
+    /* GRADIENT muncul */
+    @keyframes showGradient {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    /* GRADIENT hilang */
+    @keyframes showGradient2 {
+      0% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* LOGO muncul */
+    @keyframes showLogo {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    /* LOGO hilang */
+    @keyframes showLogo2 {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(30px); }
+    }
+
+    /* Timeline */
+    .dot {
+      animation: showDot 1.5s ease forwards,
+                 showDot2 1.5s ease forwards 7s; /* dot keluar di detik ke-7 */
+    }
+    .gradient {
+      animation: showGradient 1.25s ease forwards 1.5s,
+                 showGradient2 1.25s ease forwards 7s;
+    }
+    .logo {
+      animation: showLogo 1.5s ease forwards 3s,
+                 showLogo2 1.5s ease forwards 5.5s;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center h-screen bg-white overflow-hidden">
+
+  <!-- DOT -->
+  <div class="absolute dot opacity-0">
+    <div class="w-6 h-6 rounded-full bg-sky-200"></div>
+  </div>
+
+  <!-- GRADIENT -->
+  <div class="absolute inset-0 gradient opacity-0 bg-sky-200"></div>
+
+  <!-- LOGO -->
+  <div class="absolute logo opacity-0 text-white text-4xl font-bold">
+    <img src="/image/logo senyum.png" class="w-[300px] mx-auto" alt="">
+  </div>
+
+  <script>
+    setTimeout(() => {
+        window.location.href = "index-beranda.html"
+    }, 8500);
+  </script>
+
+</body>
+</html>

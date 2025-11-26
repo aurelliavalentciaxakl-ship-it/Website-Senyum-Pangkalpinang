@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda - Senyum Pangkalpinang</title>
+  
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font & Icon -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a2d9d5a64f.js" crossorigin="anonymous"></script>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* Animasi Halus */
+    .fade-in {
+      animation: fadeIn 1.5s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Efek hover untuk card */
+    .card {
+      transition: all 0.3s ease-in-out;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+  </style>
+</head>
+
+<body class="bg-white text-gray-700">
+
+<!-- HEADER -->
+<header id="mainHeader" class="fixed w-full bg-transparent z-50 transition-all duration-300">
+  <div class="container mx-auto flex justify-between items-center px-8 py-4">
+    <div class="flex items-center space-x-3">
+      <img src="/image/logo senyum.png" alt="Logo Senyum" class="w-40">
+    </div>
+    <nav id="navMenu" class="flex flex-wrap justify-center gap-4 text-white font-semibold text-lg md:text-xl">
+      <a href="index-beranda.html" class="text-sky-500 transition underline">Beranda</a>
+      <a href="index-informasi umum.html" class="hover:text-sky-500 transition">Informasi Umum</a>
+      <a href="index-Pelayanan umum.html" class="hover:text-sky-500 transition">Berita</a>
+      <a href="index-peta sebaran.html" class="hover:text-sky-500 transition">Peta Sebaran</a>
+      <a href="index-hubungi kami.html" class="hover:text-sky-500 transition">Hubungi Kami</a>
+      <a href="index-FAQ.html" class="hover:text-sky-500 transition">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+const header = document.getElementById('mainHeader');
+const navMenu = document.getElementById('navMenu');
+
+// Nonaktifkan scroll restoration browser
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+function checkScroll() {
+  if(window.scrollY > 50){
+    // Saat scroll >50px → bg putih + teks gelap
+    header.classList.add('bg-white', 'shadow-md');
+    header.classList.remove('bg-transparent');
+    navMenu.classList.remove('text-white'); // hapus teks gray
+    navMenu.classList.add('text-gray-700');
+  } else {
+    // Saat di atas → bg transparan + teks gray
+    header.classList.remove('bg-white', 'shadow-md');
+    header.classList.add('bg-transparent');
+    navMenu.classList.remove('text-gray-700');
+    navMenu.classList.add('text-gray-800'); // teks gray
+  }
+}
+
+// Scroll ke atas saat load dan set warna teks awal
+window.addEventListener('load', () => {
+  window.scrollTo(0,0);
+  checkScroll(); // ← ini pastikan teks gray muncul saat load
+});
+
+// Jalankan saat scroll
+window.addEventListener('scroll', checkScroll);
+
+// Hover header → bg putih + teks gelap
+header.addEventListener('mouseenter', () => {
+  header.classList.add('bg-white', 'shadow-md');
+  header.classList.remove('bg-transparent');
+  navMenu.classList.remove('text-gray-400');
+  navMenu.classList.add('text-gray-700');
+});
+
+header.addEventListener('mouseleave', () => {
+  checkScroll(); // kembali sesuai posisi scroll
+});
+</script>
+
+  <!-- HERO SECTION -->
+  <section class="pt-32 pb-20 bg-gradient-to-b from-sky-100 to-white text-center fade-in">
+    <div class="container mx-auto px-6">
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-700 mb-4">Selamat Datang di <span class="text-sky-600">Senyum Pangkalpinang</span></h1>
+      <p class="text-lg md:text-xl text-gray-500 mb-8">Platform Informasi Umum & Pelayanan Kota Pangkalpinang</p>
+      
+ <!-- SEARCH BAR -->
+<form id="searchForm" class="max-w-xl mx-auto flex items-center bg-white rounded-full shadow-md px-6 py-3 border border-gray-200" onsubmit="return redirectSearch()">
+    <!-- Input -->
+    <input 
+        type="text" 
+        id="searchInput" 
+        placeholder="Cari fasilitas atau layanan..." 
+        class="flex-grow bg-transparent focus:outline-none text-gray-600"
+    >
+    <!-- Tombol Search -->
+    <button type="submit" class="bg-transparent ms-auto p-1 rounded hover:bg-gray-100" aria-label="Search">
+        <img src="/image/search.jpg" alt="Search icon" width="24" height="24">
+    </button>
+</form>
+
+<script>
+function redirectSearch() {
+    const input = document.getElementById('searchInput').value.toLowerCase().trim();
+
+    // Mapping kata kunci ke halaman
+    const mapping = [
+        {keywords: ['bimbingan', 'kampus', 'smk' , 'yayasan', 'tk', 'sd', 'smp', 'sma', 'pendidikan'], url: '/index-Pendidikan.html'},
+        {keywords: ['keamanan', 'polisi', 'pemadam', 'polres', 'satpol', 'polres'], url: '/index-Fasilitas Keamanan.html'},
+        {keywords: ['kesehatan', 'rumah sakit', 'puskesmas', 'apotek'], url: '/index-Kesehatan.html'},
+        {keywords: ['olahraga', 'gor', 'lapangan', 'kolam', 'futsal', 'volly'], url: '/index-fasilitas olahraga.html'},
+        {keywords: ['umum', 'fasilitas umum', 'atm', 'dealer', 'gedung', 'hotel', 'mall', 'transportasi'], url: '/index-fasilitas umum.html'},
+        {keywords: ['ibadah', 'masjid', 'gereja', 'vihara', 'pura'], url: '/index-tempat ibadah.html'},
+        {keywords: ['wisata', 'religi', 'taman', 'wisata', 'pantai', 'kolam renang'], url: '/index-wisata.html'},
+        {keywords: ['pemerintahan', 'kelurahan', 'kecamatan', 'opd', 'uptd', 'pemerintah'], url: '/index-Pemerintahan.html'},
+        {keywords: ['umkm', 'pasar', 'supermarket', 'belanja', 'restoran', 'kafe', 'buku'], url: '/index-UMKM.html'},
+        {keywords: ['sosial', 'fasilitas sosial', 'panti', 'panti asuhan', 'pemakaman', 'kuburan'], url: '/index-Fasilitas Sosial.html'},
+    ];
+
+    // Cari kecocokan keyword
+    for (let i = 0; i < mapping.length; i++) {
+        if(mapping[i].keywords.some(word => input.includes(word))) {
+            window.location.href = mapping[i].url;
+            return false; // stop form submit
+        }
+    }
+
+    // Jika tidak cocok, default ke halaman umum
+    window.location.href = '/index-Fasilitas.html';
+    return false;
+}
+</script>
+
+
+<!-- ====== BERITA TERBARU ====== -->
+<section class="py-10 fade-in">
+<div class="container mx-auto px-6">
+
+
+<h2 class="text-3xl md:text-4xl font-bold text-gray-700 text-center mb-12">
+Berita <span class="text-sky-600">Terbaru</span>
+</h2>
+
+
+<div id="news-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10"></div>
+<!-- Titik bulat (pagination) -->
+<div class="swiper-pagination mt-6"></div>
+
+
+    <!-- Navigasi -->
+    <div class="swiper-button-next !text-black"></div>
+    <div class="swiper-button-prev !text-black"></div>
+  </div>
+
+</div>
+</section>
+
+
+<script>
+async function loadBerita() {
+  try {
+    const res = await fetch("http://localhost/belajar_buat_api/api/api_berita.php");
+    const data = await res.json();
+
+    const container = document.getElementById("news-grid");
+
+    // Jika data kosong
+    if (!Array.isArray(data) || data.length === 0) {
+      container.innerHTML = `
+        <div class='col-span-3 text-center text-gray-500 py-10'>
+          Belum ada berita tersedia.
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = data.slice(0, 6).map(item => {
+      // Pastikan URL gambar benar
+      let gambarFix = item.gambar;
+
+// Jika API hanya kirim nama file (contoh: 'foto1.jpg')
+if (gambarFix && !gambarFix.startsWith("http")) {
+  gambarFix = "http://localhost/belajar_buat_api/uploads/" + gambarFix;
+}
+
+// Jika kosong atau salah → fallback
+if (!gambarFix || gambarFix.trim() === "" || gambarFix.endsWith("/uploads/")) {
+  gambarFix = "http://localhost/belajar_buat_api/uploads/default.png";
+}
+
+
+      return `
+        <div class="card bg-transparent shadow-none rounded-2xl overflow-hidden hover:bg-gray-50 transition">
+
+          <img src="${gambarFix}"
+     class="w-full h-56 object-cover"
+     onerror="this.src='http://localhost/belajar_buat_api/uploads/default.png'">
+
+          <div class="p-6">
+            <h3 class="font-bold text-xl text-gray-700 mb-2">${item.judul ?? "Tidak ada judul"}</h3>
+
+            <p class="text-gray-500 text-sm mb-4 line-clamp-3">
+              ${item.deskripsi ?? "Tidak ada deskripsi"}
+            </p>
+
+            <a href="/index-detail-berita.html?id=${item.id}" 
+               class="text-sky-600 font-semibold hover:underline">
+               Baca Selengkapnya →
+            </a>
+          </div>
+
+        </div>
+      `;
+    }).join("");
+
+  } catch (err) {
+    console.error(err);
+    document.getElementById("news-grid").innerHTML = `
+      <div class='col-span-3 text-center text-red-500 py-10'>
+        Gagal memuat berita dari API.
+      </div>
+    `;
+  }
+}
+
+loadBerita();
+</script>
+
+
+
+<!-- DESKRIPSI -->
+<section class="py-24 bg-transparent fade-in relative">
+  <div class="container mx-auto px-8">
+
+    <h2 class="text-3xl md:text-4xl font-bold text-gray-700 text-center mb-10">
+      Tentang <span class="text-sky-600">Senyum Pangkalpinang</span>
+    </h2>
+
+    <div class="relative max-w-4xl mx-auto">
+
+      <!-- GAMBAR FLOATING -->
+      <div class="hidden md:block absolute -left-40 top-1/2 -translate-y-1/2">
+        <img 
+          src="image/image_1-removebg-preview.png"
+          class="w-50 h-64 object-cover rounded-3xl"
+        >
+      </div>
+
+      <!-- BOX DESKRIPSI -->
+     <div class="bg-white/70 backdrop-blur-md rounded-3xl shadow-lg p-10 border border-white/40 transform translate-x-40">
+        <p class="text-lg text-gray-700 leading-relaxed">
+          Semua bisa nyari informasi umum seperti tempat wisata, kantor pemerintahan, kuliner,
+          tempat belanja, sekolah, dan lainnya. Selain itu juga bisa nyari pelayanan umum yang ada
+          di Kota Pangkalpinang.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- ====== TEMPAT MENARIK ====== -->
+<section class="relative w-full bg-transparent py-16 overflow-hidden">
+  <div class="text-center mb-10">
+    <h5 class="text-sky-600 font-semibold text-5xl tracking-wide">REKOMENDASI</h5>
+    <h2 class="text-3xl font-bold text-gray-700">10 Tempat Terbaik</h2>
+  </div>
+
+  <!-- Swiper container -->
+  <div class="swiper mySwiper w-[90%] mx-auto">
+    <div class="swiper-wrapper" id="fasilitas-swiper"></div>
+
+    <!-- Titik bulat (pagination) -->
+<div class="swiper-pagination mt-6"></div>
+
+
+    <!-- Navigasi -->
+    <div class="swiper-button-next !text-white"></div>
+    <div class="swiper-button-prev !text-white"></div>
+  </div>
+</section>
+
+<!-- ====== LINK CDN SWIPER ====== -->
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+// Inisialisasi Swiper tanpa loop (mentok di ujung)
+const swiper = new Swiper(".mySwiper", {
+  slidesPerView: 3,
+  spaceBetween: 30,
+  loop: false,  // ❌ ubah dari true ke false agar mentok
+  navigation: {
+    nextEl: ".swiper-button-next",
+    prevEl: ".swiper-button-prev",
+  },
+  pagination: {
+    el: ".swiper-pagination",  // ✨ tambahkan ini
+    clickable: true,           // titik bisa diklik
+  },
+  breakpoints: {
+    0: { slidesPerView: 1 },
+    768: { slidesPerView: 2 },
+    1024: { slidesPerView: 3 }
+  },
+  on: {
+    slideChange: function () {
+      const prevBtn = document.querySelector(".swiper-button-prev");
+      const nextBtn = document.querySelector(".swiper-button-next");
+      prevBtn.style.opacity = this.isBeginning ? "0.4" : "1";
+      prevBtn.style.pointerEvents = this.isBeginning ? "none" : "auto";
+      nextBtn.style.opacity = this.isEnd ? "0.4" : "1";
+      nextBtn.style.pointerEvents = this.isEnd ? "none" : "auto";
+    },
+  },
+});
+swiper.emit("slideChange");
+</script>
+
+<script>
+async function loadFasilitasTerbaik() {
+  try {
+    const res = await fetch("http://localhost/belajar_buat_api/api/api_fasilitas.php");
+    const hasil = await res.json();
+    const data = hasil.data || [];
+
+    const terbaik = data.sort((a,b) => parseFloat(b.rating) - parseFloat(a.rating)).slice(0, 10);
+
+    const container = document.getElementById("fasilitas-swiper");
+    container.innerHTML = terbaik.map(item => `
+      <div class="swiper-slide group relative overflow-hidden rounded-2xl shadow-lg cursor-pointer">
+        <img src="${item.foto ? item.foto.replace(/\\/g,'') : '/image/default.png'}"
+             alt="${item.nama_fasilitas}"
+             class="w-full h-[500px] object-cover transform transition-transform duration-500 group-hover:scale-110">
+        <div class="absolute inset-0 bg-black/50 group-hover:bg-black/70 transition duration-500 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100">
+          <h3 class="text-2xl font-bold text-white mb-2">${item.nama_fasilitas}</h3>
+          <p class="text-gray-200 mb-4 text-center px-6">${item.alamat || ""}</p>
+          <a href="/index-detail.html?id=${item.id_fasilitas}"
+             class="bg-white text-gray-800 px-5 py-2 rounded-full font-semibold hover:bg-sky-100 transition">
+             Lihat Selengkapnya
+          </a>
+        </div>
+        <div class="absolute bottom-6 left-6 text-white z-10">
+          <h3 class="text-2xl font-bold drop-shadow-md">${item.nama_fasilitas}</h3>
+          <p class="text-sm text-white/80">${item.alamat || ""}</p>
+        </div>
+      </div>
+    `).join("");
+
+    // === Swiper tanpa loop (mentok di ujung) ===
+    const swiper = new Swiper(".mySwiper", {
+      slidesPerView: 3,
+      spaceBetween: 30,
+      loop: false, // ❌ hilangkan looping
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+      breakpoints: {
+        0: { slidesPerView: 1 },
+        768: { slidesPerView: 2 },
+        1024: { slidesPerView: 3 }
+      },
+      on: {
+        slideChange: function () {
+          const prevBtn = document.querySelector(".swiper-button-prev");
+          const nextBtn = document.querySelector(".swiper-button-next");
+          // matikan tombol di ujung
+          if (this.isBeginning) {
+            prevBtn.style.opacity = "0.4";
+            prevBtn.style.pointerEvents = "none";
+          } else {
+            prevBtn.style.opacity = "1";
+            prevBtn.style.pointerEvents = "auto";
+          }
+          if (this.isEnd) {
+            nextBtn.style.opacity = "0.4";
+            nextBtn.style.pointerEvents = "none";
+          } else {
+            nextBtn.style.opacity = "1";
+            nextBtn.style.pointerEvents = "auto";
+          }
+        },
+      },
+    });
+
+    // atur status awal tombol
+    swiper.emit("slideChange");
+
+  } catch (err) {
+    console.error("Gagal memuat data:", err);
+    document.getElementById("fasilitas-swiper").innerHTML = `
+      <div class="text-center text-gray-700 py-20">Gagal memuat data dari API 😢</div>`;
+  }
+}
+
+loadFasilitasTerbaik();
+</script>
+
+
+<!-- ====== TAMBAHKAN STYLE HALUS ====== -->
+<style>
+.swiper-button-next,
+.swiper-button-prev {
+  background: rgba(255,255,255,0.3);
+  border-radius: 50%;
+  padding: 30px;
+  transition: all 0.3s ease;
+}
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  background: rgba(255,255,255,0.6);
+}
+.swiper-slide {
+  transition: transform 0.4s ease;
+}
+</style>
+
+
+  <!-- GRID INFORMASI -->
+  <section class="py-16 fade-in" id="informasi">
+    <div class="container mx-auto px-8 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-700 mb-12">Informasi Umum</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 justify-items-center">
+        
+        <!-- Card Template -->
+        <div class="card bg-sky-200 p-6 rounded-2xl w-52">
+          <a href="index-Fasilitas Keamanan.html" class="font-semibold text-lg"> <img src="/image/keamanan.png" alt="" class="w-20 mx-auto mb-4">
+            <h3>Fasilitas Keamanan</h3>
+          </a> 
+        </div>
+
+        <div class="card bg-orange-200 p-6 rounded-2xl w-52">
+         <a href="index-fasilitas olahraga.html" class="font-semibold text-lg"> <img src="/image/olahraga.png" alt="" class="w-20 mx-auto mb-4">
+            <h3>Fasilitas Olahraga</h3> 
+          </a>
+        </div>
+
+        <div class="card bg-sky-200 p-6 rounded-2xl w-52">
+        <a href="index-Fasilitas Sosial.html" class="font-semibold text-lg"> <img src="/image/sosial.png" alt="" class="w-24 mx-auto mb-4">
+          <h3>Fasilitas Sosial</h3>
+        </a>
+        </div>
+
+        <div class="card bg-orange-200 p-6 rounded-2xl w-52">
+        <a href="index-fasilitas umum.html" class="font-semibold text-lg">  <img src="/image/umum.png" alt="" class="w-24 mx-auto mb-4">
+          <h3>Fasilitas Umum</h3>
+        </a>
+        </div>
+
+        <div class="card bg-sky-200 p-6 rounded-2xl w-52">
+        <a href="index-Kesehatan.html" class="font-semibold text-lg">  <img src="/image/kesehatan.png" alt="" class="w-32 mx-auto mb-4">
+          <h3>Kesehatan</h3>
+        </a>
+        </div>
+
+        <div class="card bg-orange-200 p-6 rounded-2xl w-52">
+        <a href="index-Pemerintahan.html" class="font-semibold text-lg">  <img src="/image/pemerintah.png" alt="" class="w-32 mx-auto mb-4">
+          <h3>Pemerintahan</h3>
+        </a>
+        </div>
+
+        <div class="card bg-sky-200 p-6 rounded-2xl w-52">
+        <a href="index-Pendidikan.html" class="font-semibold text-lg">  <img src="/image/pendidikan.png" alt="" class="w-28 mx-auto mb-4">
+          <h3>Pendidikan</h3>
+        </a>
+        </div>
+
+        <div class="card bg-orange-200 p-6 rounded-2xl w-52">
+        <a href="index-tempat ibadah.html" class="font-semibold text-lg"> <img src="/image/tempat ibadah.png" alt="" class="w-32 mx-auto mb-4">
+          <h3>Tempat Ibadah</h3>
+        </a>
+        </div>
+
+        <div class="card bg-sky-200 p-6 rounded-2xl w-52">
+        <a href="index-UMKM.html" class="font-semibold text-lg">  <img src="/image/umkm.png" alt="" class="w-24 mx-auto mb-4">
+          <h3>UMKM</h3>
+        </a>
+        </div>
+
+        <div class="card bg-orange-200 p-6 rounded-2xl w-52">
+        <a href="index-wisata.html" class="font-semibold text-lg">  <img src="/image/wisata.png" alt="" class="w-24 mx-auto mb-4">
+          <h3>Wisata</h3>
+        </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CHATBOT LOGO -->
+<!-- CHATBOT BUTTON -->
+<div id="chatbot-logo" onclick="toggleChat()"
+     style="
+       position: fixed; bottom: 20px; right: 20px;
+       width: 100px; height: 100px; border-radius: 50%;
+       background-color: #66cfff7a; display:flex; justify-content:center;
+       align-items:center; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,0.3);
+       z-index:99999;">
+  <img src="/image/bot-removebg-preview.png" style="width:80px;height:80px;">
+</div>
+
+<!-- CHAT WINDOW -->
+<div id="chatbox"
+     style="
+       display:none; position:fixed; bottom:130px; right:20px; width:320px; height:420px;
+       background:#fff; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.3);
+       z-index:99999; overflow:hidden; border:1px solid #ccc;">
+  
+  <!-- Header -->
+  <div style="background:#0099ffda; padding:12px; color:#fff; font-weight:bold; font-size:18px; text-align:center;">
+    🤖 Senbot
+  </div>
+
+  <!-- Chat Messages -->
+  <div id="chat-messages" style="height:300px; overflow-y:auto; padding:10px; font-size:14px; background:#f7f7f7;"></div>
+
+  <!-- Input -->
+  <div style="display:flex; border-top:1px solid #ccc;">
+    <input id="chat-input" type="text" placeholder="Ketik sesuatu..."
+           style="flex:1; padding:8px; border:none; outline:none;">
+    <button onclick="sendMessage()"
+            style="padding:8px 12px; background:#0099ff; color:#fff; border:none;">Send
+    </button>
+  </div>
+</div>
+
+<script>
+function toggleChat(){
+  const box = document.getElementById("chatbox");
+  box.style.display = (box.style.display === "none") ? "block" : "none";
+}
+
+/* ✅ Bubble Chat */
+function addMessage(text, sender){
+  const chat = document.getElementById("chat-messages");
+  const div = document.createElement("div");
+
+  div.style.margin = "6px 0";
+  div.style.padding = "8px";
+  div.style.borderRadius = "8px";
+  div.style.maxWidth = "80%";
+  div.style.whiteSpace = "pre-line";
+  div.style.fontSize = "13px";
+
+  if(sender === "user"){
+    div.style.background = "#e0f3ff";
+    div.style.marginLeft = "auto";
+  } else {
+    div.style.background = "#e9ffe8";
+  }
+
+  div.innerHTML = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+/* ✅ Static Knowledge */
+const infoDB = {
+  "wisata":"Pangkalpinang punya destinasi seperti Pantai Pasir Padi, Alun-Alun Merdeka, dan Tugu Simpang 7.",
+  "kuliner":"Kuliner khas: Mie Bangka, Lempah Kuning, Otak-Otak ⭐",
+  "mall":"Mall terkenal: Bangka Trade Center (BTC), Transmart",
+  "rumah sakit":"RS di Pangkalpinang: RSUD Depati Hamzah, RSBT"
+};
+
+/* ✅ Handle Sending */
+async function sendMessage(){
+  const input = document.getElementById("chat-input");
+  const text = input.value.trim();
+  if(!text) return;
+
+  addMessage(text, "user");
+  input.value = "";
+
+  const reply = await processMessage(text.toLowerCase());
+  addMessage(reply, "bot");
+}
+
+/* ✅ Process Message */
+async function processMessage(msg){
+  // 1. Rekomendasi API
+  if(msg.includes("rekomendasi")){
+    const keyword = msg.replace("rekomendasi","").trim() || "wisata"
+    return await getRecommendations(keyword);
+  }
+
+  // 2. Info statis
+  for(let key in infoDB){
+    if(msg.includes(key)) return infoDB[key];
+  }
+
+  // 3. Sapaan
+  if(msg.includes("halo")||msg.includes("hai")) return "Halo 👋 Ada yang bisa saya bantu?";
+  if(msg.includes("siapa kamu")) return "Saya Senbot (Senyum Chatbot) untuk memberikan anda rekomendasi tempat terbaik di Pangkalpinang!";
+  if(msg.includes("terima kasih")) return "Sama-sama 😇";
+
+  // 4. Default
+  return "Saya belum paham, coba tanya: \n• rekomendasi wisata\n• info kuliner\n• mall terdekat";
+}
+
+/* ✅ Fetch API */
+async function getRecommendations(keyword){
+  try{
+    const res = await fetch("http://localhost/belajar_buat_api/api/api_fasilitas.php");
+    const api = await res.json();
+    const data = api.data;
+
+    let results = data.filter(i =>
+      i.kategori.toLowerCase().includes(keyword) ||
+      i.subkategori.toLowerCase().includes(keyword) ||
+      i.nama_fasilitas.toLowerCase().includes(keyword)
+    ).sort((a,b)=> parseFloat(b.rating) - parseFloat(a.rating)).slice(0,5);
+
+    if(results.length === 0) return "❌ Tidak ada data untuk kategori itu";
+
+    let txt = `⭐ Rekomendasi ${keyword} terbaik:\n\n`;
+    results.forEach((r,i)=> {
+      txt += `${i+1}. ${r.nama_fasilitas} ⭐${r.rating}\n📍 ${r.alamat}\n\n`;
+    });
+
+    return txt;
+  } catch{
+    return "⚠️ Pastikan XAMPP / API aktif!";
+  }
+}
+</script>
+
+
+  <!-- FOOTER -->
+  <footer class="bg-transparent text-gray-700 text-center py-10 mt-10 rounded-t-3xl">
+    <div class="max-w-3xl mx-auto px-6 space-y-5">
+      <img src="/image/logo senyum.png" alt="Logo Senyum" class="w-32 mx-auto">
+      <p class="text-lg font-medium">Semua Bisa Nyari Informasi Umum</p>
+
+      <div class="flex justify-center footer-icons space-x-5 mt-3">
+  <a href="https://www.facebook.com/profile.php?id=100068276525787" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384005.png" class="w-8" alt="Facebook">
+  </a>
+  <a href="https://www.instagram.com/diskominfo_pkp?utm_source=ig_web_button_share_sheet&igsh=OXo4bzI2eDBxMTM2" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384015.png" class="w-8" alt="Instagram">
+  </a>
+  <a href="https://x.com/diskominfo_pgk" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384017.png" class="w-8" alt="Twitter">
+  </a>
+</div>
+
+
+      <div class="mt-6 text-sm">
+        <p>Jalan Terminal Girimaya, Kelurahan Bukit Besar, Pangkalpinang</p>
+        <p>Telp: (0717) 423473</p>
+        <p class="mt-4 text-gray-500 text-xs">© 2025 Senyum PGK. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

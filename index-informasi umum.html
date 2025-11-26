@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informasi Umum</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font & Icon -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a2d9d5a64f.js" crossorigin="anonymous"></script>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* Animasi Halus */
+    .fade-in {
+      animation: fadeIn 1.2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-700">
+
+  <!-- HEADER -->
+<header id="mainHeader" class="fixed w-full bg-transparent z-50 transition-all duration-300">
+  <div class="container mx-auto flex justify-between items-center px-8 py-4">
+    <div class="flex items-center space-x-3">
+      <img src="/image/logo senyum.png" alt="Logo Senyum" class="w-40">
+    </div>
+    <nav id="navMenu" class="flex flex-wrap justify-center gap-4 text-white font-semibold text-lg md:text-xl">
+      <a href="index-beranda.html" class="hover:text-sky-500 transition">Beranda</a>
+      <a href="index-informasi umum.html" class="text-sky-500 transition underline">Informasi Umum</a>
+      <a href="index-Pelayanan umum.html" class="hover:text-sky-500 transition">Berita</a>
+      <a href="index-peta sebaran.html" class="hover:text-sky-500 transition">Peta Sebaran</a>
+      <a href="index-hubungi kami.html" class="hover:text-sky-500 transition">Hubungi Kami</a>
+      <a href="index-FAQ.html" class="hover:text-sky-500 transition">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+const header = document.getElementById('mainHeader');
+const navMenu = document.getElementById('navMenu');
+
+// Nonaktifkan scroll restoration browser
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+function checkScroll() {
+  if(window.scrollY > 50){
+    // Saat scroll >50px → bg putih + teks gelap
+    header.classList.add('bg-white', 'shadow-md');
+    header.classList.remove('bg-transparent');
+    navMenu.classList.remove('text-white'); // hapus teks gray
+    navMenu.classList.add('text-gray-700');
+  } else {
+    // Saat di atas → bg transparan + teks gray
+    header.classList.remove('bg-white', 'shadow-md');
+    header.classList.add('bg-transparent');
+    navMenu.classList.remove('text-gray-700');
+    navMenu.classList.add('text-gray-800'); // teks gray
+  }
+}
+
+// Scroll ke atas saat load dan set warna teks awal
+window.addEventListener('load', () => {
+  window.scrollTo(0,0);
+  checkScroll(); // ← ini pastikan teks gray muncul saat load
+});
+
+// Jalankan saat scroll
+window.addEventListener('scroll', checkScroll);
+
+// Hover header → bg putih + teks gelap
+header.addEventListener('mouseenter', () => {
+  header.classList.add('bg-white', 'shadow-md');
+  header.classList.remove('bg-transparent');
+  navMenu.classList.remove('text-gray-400');
+  navMenu.classList.add('text-gray-700');
+});
+
+header.addEventListener('mouseleave', () => {
+  checkScroll(); // kembali sesuai posisi scroll
+});
+</script>
+
+  <!-- HERO SECTION -->
+  <section class="pt-32 pb-20 bg-gradient-to-b from-sky-100 to-white text-center fade-in">
+    <div class="container mx-auto px-6">
+      <h1 class="text-4xl md:text-5xl font-bold text-stone-500 mb-4">
+        Informasi <span class="text-sky-600">Umum</span>
+      </h1>
+      <p class="text-lg md:text-xl text-gray-500 mb-8">
+        Platform Informasi Umum & Pelayanan Kota Pangkalpinang
+      </p>
+    </div>
+  </section>
+
+  <!-- FILTER SECTION -->
+  <section class="py-16 fade-in">
+    <div class="container mx-auto px-6 md:px-8">
+      <div class="bg-white border border-gray-200 rounded-3xl shadow-lg max-w-2xl mx-auto p-8 space-y-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-center text-gray-700 mb-4">Cari Fasilitas</h2>
+
+        <!-- Nama Fasilitas -->
+        <div>
+          <label for="fasilitas" class="block text-lg font-medium mb-2 text-gray-600">Nama Fasilitas</label>
+          <select id="fasilitas" class="w-full border border-gray-300 rounded-2xl px-4 py-3 focus:ring-2 focus:ring-sky-400">
+            <option value="">~ Pilih Fasilitas ~</option>
+            <option value="keamanan">Fasilitas Keamanan</option>
+            <option value="olahraga">Fasilitas Olahraga</option>
+            <option value="sosial">Fasilitas Sosial</option>
+            <option value="umum">Fasilitas Umum</option>
+            <option value="kesehatan">Kesehatan</option>
+            <option value="pemerintah">Pemerintah</option>
+            <option value="pendidikan">Pendidikan</option>
+            <option value="tempat_ibadah">Tempat Ibadah</option>
+            <option value="umkm">UMKM</option>
+            <option value="wisata">Wisata</option>
+          </select>
+        </div>
+
+        <!-- Kecamatan -->
+        <div>
+          <label for="kecamatan" class="block text-lg font-medium mb-2 text-gray-600">Kecamatan</label>
+          <select id="kecamatan" class="w-full border border-gray-300 rounded-2xl px-4 py-3 focus:ring-2 focus:ring-sky-400">
+            <option value="">~ Pilih Kecamatan ~</option>
+            <option value="Bukit Intan">Bukit Intan</option>
+            <option value="Gabek">Gabek</option>
+            <option value="Gerunggang">Gerunggang</option>
+            <option value="Girimaya">Girimaya</option>
+            <option value="Pangkal Balam">Pangkal Balam</option>
+            <option value="Rangkui">Rangkui</option>
+            <option value="Taman Sari">Taman Sari</option>
+          </select>
+        </div>
+
+        <!-- Kelurahan -->
+        <div>
+          <label for="kelurahan" class="block text-lg font-medium mb-2 text-gray-600">Kelurahan</label>
+          <select id="kelurahan" class="w-full border border-gray-300 rounded-2xl px-4 py-3 focus:ring-2 focus:ring-sky-400">
+            <option value="">~ Pilih Kelurahan ~</option>
+          </select>
+        </div>
+
+        <!-- Tombol Cari -->
+        <div class="text-center pt-4">
+          <button onclick="goToHasil()" class="bg-sky-500 hover:bg-sky-600 text-white font-semibold text-lg px-10 py-3 rounded-full shadow-md transition transform hover:scale-105">
+            <i class="fa fa-search mr-2"></i> Cari Fasilitas
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gradient-to-b from-white to-sky-200 text-gray-700 text-center py-10 mt-10 rounded-t-3xl">
+    <div class="max-w-3xl mx-auto px-6 space-y-5">
+      <img src="/image/logo senyum.png" alt="Logo Senyum" class="w-32 mx-auto">
+      <p class="text-lg font-medium">Semua Bisa Nyari Informasi Umum</p>
+
+      <div class="flex justify-center footer-icons space-x-5 mt-3">
+  <a href="https://www.facebook.com/profile.php?id=100068276525787" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384005.png" class="w-8" alt="Facebook">
+  </a>
+  <a href="https://www.instagram.com/diskominfo_pkp?utm_source=ig_web_button_share_sheet&igsh=OXo4bzI2eDBxMTM2" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384015.png" class="w-8" alt="Instagram">
+  </a>
+  <a href="https://x.com/diskominfo_pgk" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384017.png" class="w-8" alt="Twitter">
+  </a>
+</div>
+
+      <div class="mt-6 text-sm">
+        <p>Jalan Terminal Girimaya, Kelurahan Bukit Besar, Pangkalpinang</p>
+        <p>Telp: (0717) 423473</p>
+        <p class="mt-4 text-gray-500 text-xs">© 2025 Senyum PGK. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Data Kelurahan
+    const dataKelurahan = {
+      "Bukit Intan": ["Air Itam", "Air Mawar", "Bacang", "Pasir Putih", "Semabung Lama", "Sinar Bulan", "Temberan"],
+      "Gabek": ["Air Salemba", "Gabek Dua", "Gabek Satu", "Jerambah Gantung", "Selindung", "Selindung Baru"],
+      "Gerunggang": ["Air Kepala Tujuh", "Bukit Merapin", "Bukit Sari", "Kacang Pedang", "Taman Bunga", "Tua Tunu"],
+      "Girimaya": ["Bukit Besar", "Bukit Tin", "Pasar Padi", "Semabung Baru", "Sriwijaya"],
+      "Pangkal Balam": ["Ampui", "Ketapang", "Lontong Pancur", "Pasir Garam", "Rejosari"],
+      "Rangkui": ["Asam", "Bintang", "Gajah Mada", "Keramat", "Masjid Jamik", "Melintang", "Parit Lalang", "Pintu Air"],
+      "Taman Sari": ["Batin Tikal", "Gedung Nasional", "Kejaksaan", "Opas Indah", "Rawa Bangun"]
+    };
+
+    const kecamatanSelect = document.getElementById("kecamatan");
+    const kelurahanSelect = document.getElementById("kelurahan");
+
+    kecamatanSelect.addEventListener("change", function () {
+      const kecamatan = this.value;
+      kelurahanSelect.innerHTML = '<option value="">~ Pilih Kelurahan ~</option>';
+
+      if (kecamatan && dataKelurahan[kecamatan]) {
+        dataKelurahan[kecamatan].forEach(kel => {
+          const option = document.createElement("option");
+          option.value = kel;
+          option.textContent = kel;
+          kelurahanSelect.appendChild(option);
+        });
+      }
+    });
+
+    // Navigasi ke halaman hasil pencarian
+    function goToHasil() {
+      const fasilitas = document.getElementById("fasilitas").value;
+      const kecamatan = document.getElementById("kecamatan").value;
+      const kelurahan = document.getElementById("kelurahan").value;
+
+      if (!fasilitas || !kecamatan || !kelurahan) {
+        alert("Mohon pilih semua opsi terlebih dahulu!");
+        return;
+      }
+
+      // Redirect ke halaman hasil dengan parameter
+window.location.href = "index-hasil-pencaharian.html?fasilitas=" + encodeURIComponent(fasilitas) +
+                      "&kecamatan=" + encodeURIComponent(kecamatan) +
+                      "&kelurahan=" + encodeURIComponent(kelurahan);
+    }
+  </script>
+</body>
+</html>

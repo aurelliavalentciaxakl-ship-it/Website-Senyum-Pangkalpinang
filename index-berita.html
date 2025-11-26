@@ -1,0 +1,68 @@
+<div id="list-berita" class="grid grid-cols-1 md:grid-cols-3 gap-10 mt-10"></div>
+<script>
+fetch("https://domainmu.com/api-berita.php")
+  .then(response => response.json())
+  .then(data => {
+    const container = document.getElementById("list-berita");
+
+    container.innerHTML = data.map(item => `
+      <div class="text-center bg-white rounded-xl shadow p-5">
+        <img src="${item.gambar}" class="w-full h-48 object-cover rounded-lg" />
+        <h3 class="mt-4 font-bold text-lg">${item.judul}</h3>
+        <p class="text-sm mt-2 text-gray-600">${item.deskripsi.substring(0, 100)}...</p>
+        <a href="/berita/${item.slug}" class="text-blue-600 font-semibold mt-4 inline-block">
+          Baca Selengkapnya →
+        </a>
+      </div>
+    `).join("");
+  })
+  .catch(err => {
+    console.error("Gagal memuat berita:", err);
+  });
+</script>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berita Terbaru - Senyum</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#E4F3FF]">
+
+  <section class="py-20 max-w-6xl mx-auto text-center">
+    <h1 class="text-4xl font-bold mb-10">
+      Berita <span class="text-blue-500">Terbaru</span>
+    </h1>
+
+    <div id="list-berita" class="grid grid-cols-1 md:grid-cols-3 gap-10"></div>
+  </section>
+
+  <script>
+    fetch("http://localhost/senyum/api/berita.php")
+      .then(res => res.json())
+      .then(data => {
+        const container = document.getElementById("list-berita");
+
+        container.innerHTML = data.map(item => `
+          <div class="bg-white p-5 rounded-2xl shadow-xl">
+            <img src="${item.gambar}" class="w-full h-48 object-cover rounded-xl" />
+
+            <h3 class="text-xl font-bold mt-4">${item.judul}</h3>
+
+            <p class="text-gray-600 mt-2">
+              ${item.deskripsi.substring(0, 100)}...
+            </p>
+
+            <a href="/berita/${item.slug}" class="inline-block mt-4 text-blue-600 font-semibold">
+              Baca Selengkapnya →
+            </a>
+          </div>
+        `).join('');
+      })
+      .catch(err => console.log("Error API:", err));
+  </script>
+
+</body>
+</html>

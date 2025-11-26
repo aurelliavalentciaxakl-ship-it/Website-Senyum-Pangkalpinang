@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Pencarian - Senyum PGK</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font & Icon -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a2d9d5a64f.js" crossorigin="anonymous"></script>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .fade-in {
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-700">
+
+  <!-- HEADER -->
+<header id="mainHeader" class="fixed w-full bg-transparent z-50 transition-all duration-300">
+  <div class="container mx-auto flex justify-between items-center px-8 py-4">
+    <div class="flex items-center space-x-3">
+      <img src="/image/logo senyum.png" alt="Logo Senyum" class="w-40">
+    </div>
+    <nav id="navMenu" class="flex flex-wrap justify-center gap-4 text-white font-semibold text-lg md:text-xl">
+      <a href="index-beranda.html" class="hover:text-sky-500 transition">Beranda</a>
+      <a href="index-informasi umum.html" class="hover:text-sky-500 transition">Informasi Umum</a>
+      <a href="index-Pelayanan umum.html" class="hover:text-sky-500 transition">Berita</a>
+      <a href="index-peta sebaran.html" class="hover:text-sky-500 transition">Peta Sebaran</a>
+      <a href="index-hubungi kami.html" class="hover:text-sky-500 transition">Hubungi Kami</a>
+      <a href="index-FAQ.html" class="hover:text-sky-500 transition">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+const header = document.getElementById('mainHeader');
+const navMenu = document.getElementById('navMenu');
+
+// Nonaktifkan scroll restoration browser
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+function checkScroll() {
+  if(window.scrollY > 50){
+    // Saat scroll >50px → bg putih + teks gelap
+    header.classList.add('bg-white', 'shadow-md');
+    header.classList.remove('bg-transparent');
+    navMenu.classList.remove('text-white'); // hapus teks gray
+    navMenu.classList.add('text-gray-700');
+  } else {
+    // Saat di atas → bg transparan + teks gray
+    header.classList.remove('bg-white', 'shadow-md');
+    header.classList.add('bg-transparent');
+    navMenu.classList.remove('text-gray-700');
+    navMenu.classList.add('text-gray-800'); // teks gray
+  }
+}
+
+// Scroll ke atas saat load dan set warna teks awal
+window.addEventListener('load', () => {
+  window.scrollTo(0,0);
+  checkScroll(); // ← ini pastikan teks gray muncul saat load
+});
+
+// Jalankan saat scroll
+window.addEventListener('scroll', checkScroll);
+
+// Hover header → bg putih + teks gelap
+header.addEventListener('mouseenter', () => {
+  header.classList.add('bg-white', 'shadow-md');
+  header.classList.remove('bg-transparent');
+  navMenu.classList.remove('text-gray-400');
+  navMenu.classList.add('text-gray-700');
+});
+
+header.addEventListener('mouseleave', () => {
+  checkScroll(); // kembali sesuai posisi scroll
+});
+</script>
+
+  <!-- HERO SECTION -->
+  <section class="pt-32 pb-12 bg-gradient-to-b from-sky-100 to-white text-center fade-in">
+    <div class="container mx-auto px-6">
+      <h1 class="text-4xl md:text-5xl font-bold text-stone-500 mb-4">
+        Hasil <span class="text-sky-600">Pencarian</span>
+      </h1>
+      <p class="text-lg md:text-xl text-gray-500 mb-6">
+        Menampilkan fasilitas yang sesuai dengan pilihanmu
+      </p>
+      <button id="btnKembali"
+              class="bg-sky-500 hover:bg-sky-600 text-white px-6 py-2 rounded-full shadow-md transition">
+        <i class="fa fa-arrow-left mr-2"></i> Kembali
+      </button>
+    </div>
+  </section>
+
+  <!-- HASIL PENCARIAN -->
+  <section class="py-16 fade-in">
+    <div class="container mx-auto px-6 md:px-8">
+
+      <!-- Info Filter -->
+      <div id="infoFilter" class="text-center mb-10 text-gray-600 text-lg font-medium"></div>
+
+      <!-- List Fasilitas -->
+      <div id="hasilContainer" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Kartu Fasilitas diisi lewat JavaScript -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gradient-to-b from-white to-sky-200 text-gray-700 text-center py-10 mt-10 rounded-t-3xl">
+    <div class="max-w-3xl mx-auto px-6 space-y-5">
+      <img src="/image/logo senyum.png" alt="Logo Senyum" class="w-32 mx-auto">
+      <p class="text-lg font-medium">Semua Bisa Nyari Informasi Umum</p>
+      <div class="flex justify-center footer-icons space-x-5 mt-3">
+  <a href="https://www.facebook.com/profile.php?id=100068276525787" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384005.png" class="w-8" alt="Facebook">
+  </a>
+  <a href="https://www.instagram.com/diskominfo_pkp?utm_source=ig_web_button_share_sheet&igsh=OXo4bzI2eDBxMTM2" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384015.png" class="w-8" alt="Instagram">
+  </a>
+  <a href="https://x.com/diskominfo_pgk" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384017.png" class="w-8" alt="Twitter">
+  </a>
+</div>
+      <div class="mt-6 text-sm">
+        <p>Jalan Terminal Girimaya, Kelurahan Bukit Besar, Pangkalpinang</p>
+        <p>Telp: (0717) 423473</p>
+        <p class="mt-4 text-gray-500 text-xs">© 2025 Senyum PGK. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+ <script>
+   // ======== TOMBOL KEMBALI (KOSONGKAN PARAMETER) ========
+    document.getElementById("btnKembali").addEventListener("click", () => {
+      // Langsung arahkan ke halaman awal tanpa parameter apa pun
+      window.location.href = "index-informasi umum.html";
+    });
+  
+  // ======== CONFIG: URL API ========
+  const apiURL = "http://localhost/belajar_buat_api/api/api_fasilitas.php";
+
+  // ======== AMBIL PARAMETER DARI URL ========
+  const urlParams = new URLSearchParams(window.location.search);
+  const fasilitas = urlParams.get('fasilitas') || '';
+  const kecamatan = urlParams.get('kecamatan') || '';
+  const kelurahan = urlParams.get('kelurahan') || '';
+
+  // ======== ELEMEN DOM ========
+  const infoFilterEl = document.getElementById("infoFilter");
+  const container = document.getElementById("hasilContainer");
+
+  // ======== TAMPILKAN FILTER YANG DIPILIH ========
+  infoFilterEl.innerHTML = `
+    <p>
+      <span class="font-semibold text-sky-600">Fasilitas:</span> ${escapeHtml(fasilitas) || '-'} |
+      <span class="font-semibold text-sky-600">Kecamatan:</span> ${escapeHtml(kecamatan) || '-'} |
+      <span class="font-semibold text-sky-600">Kelurahan:</span> ${escapeHtml(kelurahan) || '-'}
+    </p>
+  `;
+
+  // ======== TAMPILAN LOADING ========
+  function showLoading() {
+    container.innerHTML = `
+      <div class="col-span-full text-center py-8">
+        <div class="inline-block animate-pulse px-6 py-3 bg-sky-100 text-sky-700 rounded-full font-medium">Memuat data...</div>
+      </div>
+    `;
+  }
+
+  // ======== ESCAPE sederhana untuk mencegah XSS di innerHTML dari parameter URL ========
+  function escapeHtml(text) {
+    return String(text)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+  }
+
+  // ======== UTILITY: buat kartu fasilitas ========
+  function renderCard(f) {
+    // beberapa API memberi nama: nama_fasilitas atau nama; cek kedua kemungkinan
+    const nama = f.nama_fasilitas || f.nama || "-";
+    const alamat = f.alamat || "-";
+    const kategori = f.kategori || "-";
+    const subkategori = f.subkategori || "";
+    const kec = f.kecamatan || "-";
+    const kel = f.kelurahan || "-";
+    // foto bisa berupa path relatif seperti "/image/...", atau null
+    const fotoPath = f.foto && f.foto.trim() !== "" ? f.foto : "/image/default.jpg";
+
+    const card = document.createElement("div");
+    card.className = "bg-white border border-gray-200 rounded-3xl shadow-lg overflow-hidden hover:shadow-xl transition transform hover:-translate-y-1";
+    card.innerHTML = `
+      <img src="${escapeHtml(fotoPath)}" alt="${escapeHtml(nama)}" class="w-full h-48 object-cover">
+      <div class="p-6 space-y-3">
+        <h3 class="text-xl font-bold text-sky-600">${escapeHtml(nama)}</h3>
+        <p class="text-gray-600"><i class="fa fa-map-marker-alt mr-2 text-sky-500"></i>${escapeHtml(alamat)}</p>
+        <p class="text-gray-500"><i class="fa fa-layer-group mr-2"></i>${escapeHtml(kategori)} ${subkategori ? '- ' + escapeHtml(subkategori) : ''}</p>
+        <p class="text-gray-500"><i class="fa fa-building mr-2"></i>${escapeHtml(kec)}, ${escapeHtml(kel)}</p>
+        <a href="detail-fasilitas.html?id=${encodeURIComponent(f.id_fasilitas || '')}" 
+           class="inline-block bg-sky-500 text-white px-5 py-2 rounded-full font-medium hover:bg-sky-600 transition">
+          Lihat Detail
+        </a>
+      </div>
+    `;
+    return card;
+  }
+
+  // ======== FETCH + FILTER ========
+  async function getDataFasilitas() {
+    showLoading();
+
+    try {
+      const res = await fetch(apiURL, {
+        method: 'GET',
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status} - ${res.statusText}`);
+      }
+
+      const json = await res.json();
+      // Jika API membungkus hasil dalam { status: ..., data: [...] }
+      const data = Array.isArray(json) ? json : (Array.isArray(json.data) ? json.data : []);
+
+      if (!data || data.length === 0) {
+        container.innerHTML = `
+          <p class="text-center text-gray-500 col-span-full text-lg">
+            Tidak ditemukan fasilitas sesuai pencarian.
+          </p>`;
+        return;
+      }
+
+      // Normalisasi parameter untuk perbandingan case-insensitive
+      const qFasilitas = fasilitas.trim().toLowerCase();
+      const qKecamatan = kecamatan.trim().toLowerCase();
+      const qKelurahan = kelurahan.trim().toLowerCase();
+
+      // Filter: cocokkan ke kategori, subkategori, atau nama
+      const hasil = data.filter(f => {
+        // beberapa field mungkin tidak ada: pakai '' jika undefined
+        const kategoriVal = (f.kategori || '').toString().trim().toLowerCase();
+        const subkategoriVal = (f.subkategori || '').toString().trim().toLowerCase();
+        const namaVal = (f.nama_fasilitas || f.nama || '').toString().trim().toLowerCase();
+        const kecVal = (f.kecamatan || '').toString().trim().toLowerCase();
+        const kelVal = (f.kelurahan || '').toString().trim().toLowerCase();
+
+        const fasilitasMatch = !qFasilitas ||
+          kategoriVal.includes(qFasilitas) ||
+          subkategoriVal.includes(qFasilitas) ||
+          namaVal.includes(qFasilitas);
+
+        const kecMatch = !qKecamatan || kecVal === qKecamatan;
+        const kelMatch = !qKelurahan || kelVal === qKelurahan;
+
+        return fasilitasMatch && kecMatch && kelMatch;
+      });
+
+      // Tampilkan
+      container.innerHTML = ""; // kosongkan dulu
+      if (hasil.length === 0) {
+        container.innerHTML = `
+          <p class="text-center text-gray-500 col-span-full text-lg">
+            Tidak ditemukan fasilitas sesuai pencarian.
+          </p>`;
+        return;
+      }
+
+      hasil.forEach(f => {
+        container.appendChild(renderCard(f));
+      });
+
+    } catch (err) {
+      console.error("Gagal memuat data fasilitas:", err);
+      container.innerHTML = `
+        <p class="text-center text-red-500 col-span-full text-lg">
+          Terjadi kesalahan saat memuat data dari server. Cek console untuk detail.
+        </p>`;
+    }
+  }
+
+  // Jalankan
+  getDataFasilitas();
+</script>
+</body>
+</html>
